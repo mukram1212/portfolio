@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mukarram Ali — Website Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1420;
+    --panel: #101B2D;
+    --panel-2: #0E1826;
+    --line: #1E3348;
+    --ice: #6FA8C9;
+    --ice-soft: #9CC4DC;
+    --snow: #F2F5F7;
+    --snow-dim: #B9C6D1;
+    --gold: #E8A33D;
+    --gold-soft: rgba(232,163,61,0.14);
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--snow);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+  ::selection{ background: var(--gold-soft); color: var(--snow); }
+
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(11,20,32,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding: 16px 28px; max-width:1080px; margin:0 auto; }
+  .nav-mark{ font-family: var(--display); font-weight:700; font-size: 1.05rem; letter-spacing: 0.02em; }
+  .nav-mark span{ color: var(--gold); }
+  .nav-links{ display:flex; gap: 28px; list-style:none; margin:0; padding:0; font-size: 0.92rem; }
+  .nav-links a{ text-decoration:none; color: var(--snow-dim); transition: color .2s; }
+  .nav-links a:hover{ color: var(--ice-soft); }
+  .nav-cta{
+    font-family: var(--mono); font-size: 0.8rem; text-decoration:none;
+    border: 1px solid var(--ice); color: var(--ice-soft);
+    padding: 8px 14px; border-radius: 3px; transition: all .2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover{ background: var(--ice); color: #06131c; }
+
+  /* ---------- CONTOUR SIGNATURE ---------- */
+  .contours{ position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .contours svg{ width:100%; height:100%; display:block; }
+  .contour-line{ fill:none; stroke-width:1.1; }
+  @keyframes driftA{ 0%{ transform: translateX(0); } 100%{ transform: translateX(-60px); } }
+  @keyframes driftB{ 0%{ transform: translateX(0); } 100%{ transform: translateX(50px); } }
+  .drift-a{ animation: driftA 22s ease-in-out infinite alternate; }
+  .drift-b{ animation: driftB 26s ease-in-out infinite alternate; }
+
+  .contour-divider{ width:100%; height:34px; margin: 6px 0 0; opacity:.55; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    padding: 108px 0 96px;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .eyebrow{
+    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em;
+    color: var(--gold); text-transform: uppercase; margin: 0 0 18px;
+  }
+  .eyebrow::before{ content:"— "; color: var(--ice); }
+  h1.title{
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.04; letter-spacing: -0.01em;
+    margin: 0 0 22px; max-width: 780px; position:relative; z-index:2;
+  }
+  .title .accent{ color: var(--ice-soft); }
+  p.lede{
+    font-size: 1.14rem; color: var(--snow-dim); max-width: 560px;
+    margin: 0 0 36px; position:relative; z-index:2;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; position:relative; z-index:2; }
+  .btn{
+    font-family: var(--body); font-weight:600; font-size:0.95rem;
+    padding: 13px 24px; border-radius: 3px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .btn-primary{ background: var(--gold); color: #241505; }
+  .btn-primary:hover{ transform: translateY(-2px); }
+  .btn-ghost{ border: 1px solid var(--line); color: var(--snow); }
+  .btn-ghost:hover{ border-color: var(--ice); transform: translateY(-2px); }
+
+  .stat-strip{
+    position: relative; z-index:2;
+    display:grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--line);
+    margin-top: 64px; border: 1px solid var(--line); border-radius:4px; overflow:hidden;
+  }
+  .stat{ background: var(--panel); padding: 20px 22px; }
+  .stat b{
+    display:block; font-family: var(--mono); font-size: 1.5rem; color: var(--ice-soft);
+    margin-bottom: 4px;
+  }
+  .stat span{ font-size: 0.82rem; color: var(--snow-dim); }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding: 88px 0; border-bottom: 1px solid var(--line); }
+  .section-head{ margin-bottom: 44px; }
+  .section-num{
+    font-family: var(--mono); font-size: 0.8rem; color: var(--gold);
+    display:block; margin-bottom: 10px;
+  }
+  h2{
+    font-family: var(--display); font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    margin: 0 0 14px; font-weight: 600;
+  }
+  .section-sub{ color: var(--snow-dim); max-width: 560px; margin:0; }
+
+  /* about */
+  .about-grid{ display:grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items:start; }
+  .about-grid p{ color: var(--snow-dim); font-size: 1.02rem; }
+  .about-grid p + p{ margin-top: 16px; }
+  .locator{
+    border: 1px solid var(--line); border-radius: 6px; padding: 22px 24px;
+    background: var(--panel); font-family: var(--mono); font-size: 0.86rem; color: var(--ice-soft);
+  }
+  .locator .loc-row{ display:flex; justify-content:space-between; padding: 7px 0; border-bottom: 1px dashed var(--line); color: var(--snow-dim); }
+  .locator .loc-row:last-child{ border-bottom:none; }
+  .locator .loc-row b{ color: var(--snow); font-weight:500; }
+
+  /* skills */
+  .skill-groups{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .skill-card{ background: var(--panel); border:1px solid var(--line); border-radius:6px; padding: 26px 26px 22px; }
+  .skill-card h3{
+    font-family: var(--display); font-size: 1rem; margin: 0 0 16px;
+    color: var(--ice-soft); font-weight:600;
+  }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family: var(--mono); font-size: 0.78rem; color: var(--snow-dim);
+    border: 1px solid var(--line); padding: 6px 11px; border-radius: 3px;
+  }
+
+  /* timeline */
+  .timeline{ position:relative; padding-left: 32px; }
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+    background: linear-gradient(var(--ice), var(--gold));
+    opacity:.5;
+  }
+  .t-item{ position:relative; padding-bottom: 40px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:""; position:absolute; left:-32px; top:5px; width:11px; height:11px;
+    border-radius:50%; background: var(--bg); border: 2px solid var(--gold);
+  }
+  .t-year{ font-family: var(--mono); font-size: 0.8rem; color: var(--gold); display:block; margin-bottom:6px; }
+  .t-title{ font-family: var(--display); font-size: 1.15rem; font-weight:600; margin: 0 0 6px; }
+  .t-desc{ color: var(--snow-dim); font-size: 0.96rem; max-width: 620px; }
+
+  /* projects */
+  .project-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .project-card{
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    padding: 28px; transition: border-color .2s, transform .2s;
+  }
+  .project-card:hover{ border-color: var(--ice); transform: translateY(-3px); }
+  .project-tag{ font-family: var(--mono); font-size: 0.72rem; color: var(--ice-soft); letter-spacing:.06em; text-transform:uppercase; }
+  .project-card h3{ font-family: var(--display); font-size: 1.2rem; margin: 10px 0 10px; }
+  .project-card p{ color: var(--snow-dim); font-size: 0.94rem; margin: 0 0 18px; }
+  .project-link{ font-family: var(--mono); font-size: 0.82rem; color: var(--gold); text-decoration:none; }
+  .project-link:hover{ text-decoration: underline; }
+
+  /* contact */
+  .contact-inner{ text-align:center; }
+  .contact-inner h2{ margin-bottom: 12px; }
+  .contact-links{ display:flex; justify-content:center; gap: 14px; margin-top: 36px; flex-wrap:wrap; }
+  .contact-links a{
+    font-family: var(--mono); font-size: 0.85rem; text-decoration:none;
+    border:1px solid var(--line); padding: 12px 20px; border-radius:4px; color: var(--snow-dim);
+    transition: all .2s;
+  }
+  .contact-links a:hover{ border-color: var(--gold); color: var(--gold); }
+
+  footer{ padding: 30px 0; text-align:center; font-family: var(--mono); font-size: 0.76rem; color: var(--snow-dim); opacity:.6; }
+
+  @media (max-width: 760px){
+    .about-grid, .skill-groups, .project-grid{ grid-template-columns: 1fr; }
+    .stat-strip{ grid-template-columns: repeat(2,1fr); }
+    .nav-links{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .drift-a, .drift-b{ animation: none; }
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">MUKARRAM<span>.</span>ALI</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#work">Work</a></li>
+    </ul>
+    <a class="nav-cta" href="https://github.com/mukram1212" target="_blank" rel="noopener">github.com/mukram1212</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="contours" aria-hidden="true">
+    <svg viewBox="0 0 1080 500" preserveAspectRatio="none">
+      <path class="contour-line drift-a" stroke="#1E3348" d="M-100,420 C150,380 300,460 550,410 C750,370 900,440 1180,400" />
+      <path class="contour-line drift-b" stroke="#1E3348" d="M-100,360 C180,310 340,390 560,350 C780,310 940,380 1180,340" />
+      <path class="contour-line drift-a" stroke="#24405C" d="M-100,300 C200,250 350,320 580,290 C800,260 950,320 1180,280" />
+      <path class="contour-line drift-b" stroke="#24405C" d="M-100,250 C220,205 380,265 600,235 C820,205 960,260 1180,225" />
+      <path class="contour-line drift-a" stroke="#2E4A66" d="M-100,195 C240,155 400,205 620,180 C840,155 970,200 1180,170" />
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <p class="eyebrow">Skardu, Pakistan · Freelance Web Developer</p>
+    <h1 class="title">Building dependable websites<br><span class="accent">at the roof of the world.</span></h1>
+    <p class="lede">5+ years shipping WordPress, Elementor, and WooCommerce projects — now extending that precision into Python automation and AI agents.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="mailto:mukram338523@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="https://github.com/mukram1212" target="_blank" rel="noopener">View GitHub →</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat"><b>5+</b><span>Years experience</span></div>
+      <div class="stat"><b>WP / WC</b><span>Core specialization</span></div>
+      <div class="stat"><b>AI / Py</b><span>Currently building</span></div>
+      <div class="stat"><b>PK &#8594; &#8734;</b><span>Remote, worldwide clients</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01 — About</span>
+      <h2>Precision work, built for speed</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a freelance web developer based in Skardu, Pakistan, with over five years of professional experience — most of it spent at Sprinted Vision SMC Pvt Ltd building, redesigning, and optimizing WordPress and WooCommerce sites for clients who need their stores to load fast and just work.</p>
+        <p>Lately I've been pointing that same attention to detail at Python and AI agent development — LangChain, FastAPI, MCP, and multi-agent systems — with the goal of building automation that removes repetitive work rather than adding to it.</p>
+      </div>
+      <div class="locator">
+        <div class="loc-row"><span>base</span><b>Skardu, Gilgit-Baltistan</b></div>
+        <div class="loc-row"><span>role</span><b>Freelance Web Developer</b></div>
+        <div class="loc-row"><span>core_stack</span><b>WordPress · WooCommerce</b></div>
+        <div class="loc-row"><span>expanding_into</span><b>Python · AI Agents</b></div>
+        <div class="loc-row"><span>status</span><b>Open to freelance work</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02 — Skills</span>
+      <h2>What I build with</h2>
+      <p class="section-sub">Grouped by the kind of problem each toolset solves, not just a badge wall.</p>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-card">
+        <h3>Website Development</h3>
+        <div class="chips">
+          <span class="chip">WordPress</span><span class="chip">Elementor</span>
+          <span class="chip">WooCommerce</span><span class="chip">HTML5</span>
+          <span class="chip">CSS3</span><span class="chip">JavaScript</span>
+          <span class="chip">PHP</span><span class="chip">Bootstrap</span>
+          <span class="chip">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Full-Stack &amp; Frameworks</h3>
+        <div class="chips">
+          <span class="chip">React</span><span class="chip">Node.js</span>
+          <span class="chip">Express</span><span class="chip">Angular</span>
+          <span class="chip">Flutter</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Automation &amp; AI</h3>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">LangChain</span>
+          <span class="chip">FastAPI</span><span class="chip">MCP</span>
+          <span class="chip">Multi-Agent Systems</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Design &amp; Tooling</h3>
+        <div class="chips">
+          <span class="chip">Figma</span><span class="chip">Photoshop</span>
+          <span class="chip">Illustrator</span><span class="chip">Git</span>
+          <span class="chip">GitHub</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03 — Experience</span>
+      <h2>How I got here</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <span class="t-year">5+ years</span>
+        <h3 class="t-title">Website Developer — Sprinted Vision SMC Pvt Ltd</h3>
+        <p class="t-desc">WordPress, Elementor, and WooCommerce development, site redesigns, and speed optimization for client projects.</p>
+      </div>
+      <div class="t-item">
+        <span class="t-year">Ongoing</span>
+        <h3 class="t-title">Freelance — Fiverr &amp; Upwork</h3>
+        <p class="t-desc">Building an independent freelance presence: gig and profile design, proposal writing, and direct client WordPress/WooCommerce work.</p>
+      </div>
+      <div class="t-item">
+        <span class="t-year">University</span>
+        <h3 class="t-title">Founder, Computing Science Society — Karakorum International University</h3>
+        <p class="t-desc">Started and led a student society focused on computing and technology.</p>
+      </div>
+      <div class="t-item">
+        <span class="t-year">University</span>
+        <h3 class="t-title">NYLP Ambassador — Karakorum International University</h3>
+        <p class="t-desc">Represented the National Youth Leadership Program on campus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04 — Selected work</span>
+      <h2>Recent builds</h2>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <span class="project-tag">Internal tool</span>
+        <h3>WP Dependency Mapper</h3>
+        <p>An interactive tool that maps dependencies between WordPress and WooCommerce plugins and themes, built to catch conflicts before they hit a client site.</p>
+        <a class="project-link" href="https://github.com/mukram1212" target="_blank" rel="noopener">See on GitHub →</a>
+      </div>
+      <div class="project-card">
+        <span class="project-tag">Explore more</span>
+        <h3>Full project archive</h3>
+        <p>Every build, experiment, and in-progress AI agent project lives in my GitHub — from WordPress tools to Python automation.</p>
+        <a class="project-link" href="https://github.com/mukram1212" target="_blank" rel="noopener">github.com/mukram1212 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap contact-inner">
+    <span class="section-num">05 — Contact</span>
+    <h2>Let's build something that loads fast.</h2>
+    <p class="section-sub" style="margin:0 auto;">Open to freelance WordPress/WooCommerce work, and to collaborations on AI automation and Python projects.</p>
+    <div class="contact-links">
+      <a href="mailto:mukram338523@gmail.com">mukram338523@gmail.com</a>
+      <a href="https://www.linkedin.com/in/mukarram-ali-8a81a4412/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/mukram1212" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://dev.to/mukram338523" target="_blank" rel="noopener">Dev.to</a>
+    </div>
+  </div>
+</section>
+
+<footer>Skardu, Pakistan — built with care, no framework required.</footer>
+
+</body>
+</html>
